@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: telegram-bot
+    env: python
+    plan: free
+    region: frankfurt  # أو singapore أو oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn bot:app
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        value: "7217896334"
+      - key: PORT
+        value: "10000"
+    healthCheckPath: /health
+    autoDeploy: true
+
+  - type: web
+    name: telegram-phishing
+    env: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bt.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: BT_PORT
+        value: "10001"
+    healthCheckPath: /health
+    autoDeploy: true
